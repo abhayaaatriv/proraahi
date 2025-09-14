@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Jharkhand Agent</title>
+<style>
+body{margin:0;font-family:system-ui;background:#0b0c10;color:#e6e6e6}
+.wrap{max-width:880px;margin:40px auto;padding:0 16px}
+.card{background:#121317;border-radius:16px;padding:18px}
+input,button{background:#1b1c22;border:1px solid #2a2c35;color:#e6e6e6;border-radius:12px;padding:10px 12px}
+button{cursor:pointer}
+.resp{white-space:pre-wrap;line-height:1.5}
+</style></head>
+<body>
+<div class="wrap">
+  <h2>Jharkhand Travel & Safety Agent</h2>
+  <div class="card">
+    <input id="q" placeholder="Ask: Book trains/events/parks, weather, hospitals, guides... " style="width:75%"/>
+    <button id="go">Ask</button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Response</h3>
+    <div id="out" class="resp">—</div>
+    <div id="tools" style="opacity:.75;margin-top:8px"></div>
+  </div>
+</div>
+<script>
+const out=document.getElementById('out'), tools=document.getElementById('tools'), q=document.getElementById('q');
+document.getElementById('go').onclick = async ()=>{
+  const r = await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q.value})});
+  const d = await r.json();
+  out.textContent = d.text || '(no text)';
+  tools.textContent = (d.tools&&d.tools.length) ? ('Tools used: '+d.tools.map(t=>t.name).join(', ')) : '';
+}
+q.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('go').click();});
+</script>
+</body></html>
